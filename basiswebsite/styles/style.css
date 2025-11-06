@@ -1,0 +1,346 @@
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-text: white;
+  --color-button: #009318;
+  --color-background: #1f282f;
+  --radius: 2rem;
+  --header-h: 72px;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  font: 400 1rem/1.5 system-ui, sans-serif;
+  background: var(--color-background);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  height: var(--header-h);
+  background: transparent;
+}
+
+header + section {
+  position: relative;
+  z-index: 0;
+  min-height: clamp(480px, 70vh, 900px);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2rem 1rem 0;
+  background-image: url("../images/backgroundimage.jpg");
+  background-size: cover, cover, cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-image: linear-gradient(
+      to right,
+      var(--color-background) 0%,
+      rgba(0, 0, 0, 0) 15%,
+      rgba(0, 0, 0, 0) 85%,
+      var(--color-background) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 60%,
+      var(--color-background) 100%
+    ),
+    linear-gradient(
+      to top,
+      var(--color-background) 0%,
+      rgba(0, 0, 0, 0) 15%,
+      rgba(0, 0, 0, 0) 85%,
+      var(--color-background) 100%
+    ),
+    url("../images/backgroundimage.jpg"),
+    linear-gradient(to top, rgba(0, 0, 0, 0) 60%, var(--color-background) 100%);
+}
+
+header + section button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 260px;
+  height: 52px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--color-button);
+  color: var(--color-text);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+header nav a {
+  font-family: "Montserrat", sans-serif;
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+}
+
+header nav ul {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 2rem);
+  list-style: none;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  background: var(--color-background);
+  translate: 100% 0%;
+  transition: translate 0.3s ease;
+}
+
+header nav.toonMenu ul {
+  translate: 0% 0%;
+}
+
+header nav button {
+  background: none;
+  z-index: 0;
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+header nav.toonMenu button {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10000;
+}
+
+header nav.toonMenu button img {
+  content: url("../images/cross.png");
+}
+
+header nav button img {
+  width: 1.5rem;
+  height: auto;
+}
+
+@media (min-width: 900px) {
+  header nav button {
+    display: none;
+  }
+
+  header nav ul {
+    position: static;
+    translate: unset;
+    display: flex;
+    gap: 1rem;
+    background: none;
+    padding: 0;
+  }
+}
+
+#logo {
+  content: url("../images/letterboxd-logo-small.png");
+  height: auto;
+  max-height: 40px;
+  width: auto;
+}
+
+@media (min-width: 900px) {
+  #logo {
+    content: url("../images/letterboxd-logo-big.png");
+    max-height: 80px;
+  }
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  margin: 2em;
+}
+
+h1 {
+  margin-top: 7em;
+  color: var(--color-text);
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-size: clamp(28px, 3vw, 64px);
+  line-height: 1.1;
+  font-style: normal;
+}
+
+main section h2 {
+  margin: 2rem 0 1rem;
+  color: var(--color-text);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+main section ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  justify-content: center;
+}
+
+main section li {
+  max-width: none;
+}
+
+@media (max-width: 700px) {
+  main section ul {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+main section li img {
+  width: 100%;
+  display: flex;
+  border-radius: 0.5rem;
+  transition: filter 0.2s ease;
+}
+
+main section li img:hover {
+  filter: brightness(70%);
+}
+
+main article {
+  display: flex;
+}
+
+h3 {
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+  color: var(--color-text);
+}
+
+main section:nth-of-type(2) {
+  color: var(--color-text);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+main section:nth-of-type(2) article {
+  background: #445566;
+  border-radius: 0.4rem;
+  padding: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+main section:nth-of-type(2) article:nth-of-type(1):hover,
+main section:nth-of-type(2) article:nth-of-type(4):hover {
+  background: #ff8c00;
+}
+
+main section:nth-of-type(2) article:nth-of-type(2):hover,
+main section:nth-of-type(2) article:nth-of-type(5):hover {
+  background: #32cd32;
+}
+
+main section:nth-of-type(2) article:nth-of-type(3):hover,
+main section:nth-of-type(2) article:nth-of-type(6):hover {
+  background: #00aaff;
+}
+
+/* detailpagina */
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: var(--header-h);
+  padding: 2rem 1rem;
+  gap: 2rem;
+}
+
+.film-detail {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 1000px;
+  width: 100%;
+}
+
+.film-cover img {
+  width: 250px;
+  border-radius: 0.5rem;
+  display: block;
+}
+
+.film-info {
+  flex: 1;
+}
+
+.film-info h1 {
+  margin: 0 0 0.5rem;
+}
+
+.film-info h2 {
+  margin: 0 0 1rem;
+  font-weight: normal;
+  color: var(--color-text);
+}
+
+.film-info p {
+  margin-bottom: 1.5rem;
+}
+
+.film-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.film-tags li {
+  background: #445566;
+  color: var(--color-text);
+  border-radius: 0.5em;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+  .film-detail {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .film-cover img {
+    width: 80%;
+    max-width: 300px;
+  }
+}
+
+/* reviews */
+
+.detail section {
+  max-width: 1000px;
+  width: 100%;
+  text-align: left;
+}
